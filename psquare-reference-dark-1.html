@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P Square Financial Services — Loan &amp; Finance Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121110;
+    --bg-soft:#171513;
+    --surface:#1D1B18;
+    --surface-2:#252220;
+    --border:rgba(255,255,255,0.09);
+    --border-strong:rgba(255,255,255,0.16);
+    --text:#F3EFE6;
+    --text-dim:#AEA89C;
+    --text-faint:#787165;
+    --accent:#C9812F;
+    --accent-strong:#E0964A;
+    --accent-soft:rgba(201,129,47,0.13);
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  .glow-field{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(560px 360px at 82% -6%, rgba(201,129,47,0.10), transparent 65%),
+      radial-gradient(480px 300px at 8% 12%, rgba(201,129,47,0.05), transparent 65%);
+  }
+
+  /* ---------- brand lockup ---------- */
+  .brand{display:flex; align-items:center; gap:11px;}
+  .brand-chip{width:9px;height:9px;background:var(--accent); flex-shrink:0; margin-top:2px;}
+  .brand-text{display:flex; flex-direction:column; line-height:1.05;}
+  .brand-name{font-family:'Fraunces',serif; font-weight:600; font-size:1.12rem; letter-spacing:0.02em; color:var(--text);}
+  .brand-sub{font-size:0.62rem; font-weight:600; letter-spacing:0.2em; color:var(--accent); margin-top:3px;}
+
+  /* ---------- nav ---------- */
+  header{position:sticky; top:0; z-index:50; padding:20px 0; background:rgba(18,17,16,0.72); backdrop-filter:blur(14px); border-bottom:1px solid var(--border);}
+  nav{display:flex; align-items:center; justify-content:space-between;}
+  .navlinks{display:flex; gap:36px; font-size:0.88rem; font-weight:500; color:var(--text-dim);}
+  .navlinks a{text-decoration:none; transition:color .2s ease;}
+  .navlinks a:hover{color:var(--text);}
+  @media (max-width:820px){ .navlinks{display:none;} }
+  .nav-cta{
+    background:transparent; color:var(--text); text-decoration:none; font-size:0.86rem; font-weight:600;
+    padding:10px 20px; border-radius:8px; border:1px solid var(--border-strong); transition:border-color .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{border-color:var(--accent); background:var(--accent-soft);}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; padding:90px 0 100px;}
+  .hero-grid{display:grid; grid-template-columns:1.08fr 0.92fr; gap:60px; align-items:center;}
+  @media (max-width:980px){ .hero-grid{grid-template-columns:1fr; gap:56px;} }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px; font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-strong);
+    background:var(--accent-soft); border:1px solid rgba(201,129,47,0.3); padding:7px 13px; border-radius:100px; margin-bottom:28px;
+  }
+  .eyebrow .dot{width:5px;height:5px;background:var(--accent-strong);}
+
+  .hero h1{font-size:clamp(2.5rem,4.6vw,3.8rem); line-height:1.07; font-weight:600; letter-spacing:-0.01em; margin-bottom:24px;}
+  .hero h1 em{font-style:italic; color:var(--accent-strong);}
+  .hero p.lede{font-size:1.13rem; line-height:1.65; color:var(--text-dim); max-width:46ch; margin-bottom:36px;}
+
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:14px;}
+  .btn-primary,.btn-secondary{padding:14px 26px; border-radius:9px; font-weight:600; font-size:0.95rem; text-decoration:none; display:inline-flex; align-items:center; gap:9px; transition:transform .2s ease, background .2s ease, border-color .2s ease;}
+  .btn-primary{background:var(--accent); color:#141210;}
+  .btn-primary:hover{background:var(--accent-strong); transform:translateY(-2px);}
+  .btn-secondary{background:transparent; color:var(--text); border:1px solid var(--border-strong);}
+  .btn-secondary:hover{border-color:var(--accent);}
+
+  /* ---------- signature: eligibility instrument ---------- */
+  .instrument{
+    position:relative; background:linear-gradient(180deg,var(--surface),var(--bg-soft));
+    border:1px solid var(--border-strong); border-radius:var(--radius); padding:30px 28px 26px;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.6);
+  }
+  .instrument-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
+  .instrument-head h3{font-size:0.98rem; font-weight:600;}
+  .instrument-head .sys{font-family:'IBM Plex Mono',monospace; font-size:0.62rem; letter-spacing:0.1em; color:var(--text-faint); display:flex; align-items:center; gap:6px;}
+  .instrument-head .sys .led{width:6px;height:6px;border-radius:50%; background:var(--accent-strong); box-shadow:0 0 6px var(--accent-strong);}
+
+  .dial-holder{display:flex; flex-direction:column; align-items:center; padding:18px 0 6px;}
+  .dial-readout{text-align:center; margin-top:-14px;}
+  .dial-readout .score{font-family:'Fraunces',serif; font-size:2.6rem; font-weight:600; color:var(--text); line-height:1;}
+  .dial-readout .verdict{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-strong); margin-top:8px;}
+
+  .instrument-divider{border-top:1px solid var(--border); margin:22px 0 20px;}
+  .field-row{margin-bottom:18px;}
+  .field-row label{display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-dim); margin-bottom:9px; font-weight:500;}
+  .field-row label b{color:var(--text); font-weight:600; font-family:'IBM Plex Mono',monospace;}
+  input[type=range]{-webkit-appearance:none; width:100%; height:3px; background:var(--border-strong); border-radius:4px; outline:none;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:var(--accent); border:3px solid var(--bg); box-shadow:0 0 0 1px var(--accent); cursor:pointer; margin-top:-1px;}
+  input[type=range]::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:var(--accent); border:3px solid var(--bg); box-shadow:0 0 0 1px var(--accent); cursor:pointer;}
+
+  .instrument-cta{width:100%; background:var(--accent); color:#141210; border:none; padding:13px; border-radius:8px; font-weight:600; font-size:0.9rem; cursor:pointer; font-family:'IBM Plex Sans',sans-serif; transition:background .2s ease;}
+  .instrument-cta:hover{background:var(--accent-strong);}
+
+  /* ---------- ticker ---------- */
+  .ticker-band{border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--bg-soft); padding:22px 0; overflow:hidden;}
+  .ticker-track{display:flex; gap:64px; white-space:nowrap; animation:scrollX 26s linear infinite; width:max-content;}
+  @keyframes scrollX{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .ticker-track span{font-family:'IBM Plex Mono',monospace; font-size:0.85rem; letter-spacing:0.06em; color:var(--text-faint);}
+  .ticker-track span b{color:var(--text-dim); font-weight:500;}
+
+  /* ---------- section shared ---------- */
+  section{position:relative; z-index:1; padding:100px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:18px;}
+  .section-head h2{font-size:clamp(1.9rem,3vw,2.5rem); font-weight:600; line-height:1.15; margin-bottom:14px;}
+  .section-head p{color:var(--text-dim); font-size:1.02rem; line-height:1.6;}
+
+  /* ---------- services accordion ---------- */
+  .accordion{border-top:1px solid var(--border);}
+  .acc-item{border-bottom:1px solid var(--border);}
+  .acc-trigger{
+    width:100%; background:none; border:none; color:var(--text); text-align:left; cursor:pointer;
+    padding:28px 0; display:flex; align-items:center; justify-content:space-between; gap:20px;
+    font-family:'Fraunces',serif; font-size:1.35rem; font-weight:500; transition:color .2s ease;
+  }
+  .acc-trigger:hover{color:var(--accent-strong);}
+  .acc-trigger .idx{font-family:'IBM Plex Mono',monospace; font-size:0.8rem; color:var(--text-faint); margin-right:18px; font-weight:400;}
+  .acc-trigger .plus{width:26px;height:26px; border:1px solid var(--border-strong); border-radius:50%; flex-shrink:0; position:relative; transition:transform .3s ease, border-color .3s ease;}
+  .acc-trigger .plus::before,.acc-trigger .plus::after{content:''; position:absolute; background:var(--text-dim); top:50%; left:50%; transform:translate(-50%,-50%);}
+  .acc-trigger .plus::before{width:10px;height:1.4px;}
+  .acc-trigger .plus::after{width:1.4px;height:10px; transition:opacity .25s ease;}
+  .acc-item.open .plus{transform:rotate(45deg); border-color:var(--accent);}
+  .acc-item.open .plus::after{opacity:0;}
+  .acc-panel{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .acc-panel-inner{padding:0 0 30px 44px; display:grid; grid-template-columns:1fr auto; gap:24px; align-items:end;}
+  @media (max-width:640px){ .acc-panel-inner{grid-template-columns:1fr; padding-left:0;} }
+  .acc-panel-inner p{color:var(--text-dim); font-size:0.98rem; line-height:1.65; max-width:56ch;}
+  .acc-tag{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-strong); border:1px solid rgba(201,129,47,0.3); background:var(--accent-soft); padding:6px 12px; border-radius:100px; white-space:nowrap; height:fit-content;}
+
+  /* ---------- process timeline ---------- */
+  .timeline{position:relative; padding-left:40px;}
+  .timeline::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:linear-gradient(180deg, var(--accent), var(--border) 90%);}
+  .tl-item{position:relative; padding-bottom:52px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{position:absolute; left:-40px; top:2px; width:13px;height:13px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); box-shadow:0 0 0 4px var(--bg-soft);}
+  .tl-item h3{font-size:1.18rem; font-weight:600; margin-bottom:8px;}
+  .tl-item p{color:var(--text-dim); font-size:0.95rem; line-height:1.6; max-width:56ch;}
+  .tl-item .tl-num{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--text-faint); letter-spacing:0.1em; margin-bottom:8px; display:block;}
+
+  /* ---------- stats ---------- */
+  .stats-band{background:var(--bg-soft); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr);}
+  @media (max-width:760px){ .stats-grid{grid-template-columns:repeat(2,1fr); row-gap:40px;} }
+  .stat{padding:48px 30px; border-left:1px solid var(--border);}
+  .stat:first-child{border-left:none;}
+  @media (max-width:760px){ .stat:nth-child(odd){border-left:none;} }
+  .stat .num{font-family:'Fraunces',serif; font-size:2.6rem; font-weight:600; color:var(--text); line-height:1;}
+  .stat .num span{color:var(--accent-strong);}
+  .stat .lbl{margin-top:10px; font-size:0.8rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em; font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- about / member card ---------- */
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;}
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr;} }
+
+  .member-card{
+    position:relative; aspect-ratio:1.586; border-radius:18px; padding:28px;
+    background:
+      radial-gradient(120% 160% at 100% 0%, rgba(201,129,47,0.16), transparent 55%),
+      linear-gradient(155deg, #262320, #17150F 68%);
+    border:1px solid var(--border-strong);
+    box-shadow:0 30px 60px -25px rgba(0,0,0,0.7);
+    display:flex; flex-direction:column; justify-content:space-between;
+    overflow:hidden;
+  }
+  .member-card::after{
+    content:''; position:absolute; inset:0; border-radius:18px; padding:1px;
+    background:linear-gradient(155deg, rgba(201,129,47,0.5), transparent 40%);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+  }
+  .member-card .mc-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .member-card .brand-chip{width:8px;height:8px;}
+  .member-card .brand-name{font-size:0.95rem;}
+  .member-card .mc-badge{font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.14em; color:var(--text-faint); text-transform:uppercase;}
+  .member-card .mc-name{font-family:'Fraunces',serif; font-size:1.5rem; font-weight:600; color:var(--text);}
+  .member-card .mc-role{font-size:0.8rem; color:var(--text-dim); margin-top:4px;}
+  .member-card .mc-bottom{display:flex; justify-content:space-between; align-items:flex-end; font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--text-faint); letter-spacing:0.06em;}
+
+  .about-copy h2{font-size:clamp(1.8rem,2.8vw,2.3rem); margin-bottom:18px; font-weight:600;}
+  .about-copy p{color:var(--text-dim); line-height:1.7; margin-bottom:16px; font-size:1rem;}
+  .about-copy ul{list-style:none; margin-top:22px;}
+  .about-copy li{display:flex; gap:11px; align-items:flex-start; margin-bottom:13px; font-size:0.95rem;}
+  .about-copy li svg{flex-shrink:0; margin-top:3px;}
+
+  /* ---------- cta band ---------- */
+  .cta-band{text-align:center; background:var(--bg-soft); border-top:1px solid var(--border);}
+  .cta-band h2{font-size:clamp(1.9rem,3.4vw,2.6rem); font-weight:600; margin-bottom:16px;}
+  .cta-band p{color:var(--text-dim); max-width:52ch; margin:0 auto 34px; font-size:1.02rem; line-height:1.6;}
+  .cta-band .hero-ctas{justify-content:center;}
+
+  /* ---------- footer ---------- */
+  footer{padding:44px 0 34px;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px;}
+  .footer-brand p{color:var(--text-faint); font-size:0.85rem; margin-top:12px; max-width:32ch; line-height:1.55;}
+  .footer-contact{font-size:0.85rem; color:var(--text-dim); line-height:2;}
+  .footer-contact b{color:var(--text);}
+  .footer-bottom{margin-top:38px; padding-top:22px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.76rem; color:var(--text-faint);}
+
+  /* ---------- mobile nav ---------- */
+  .navToggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .navToggle span{width:22px; height:2px; background:var(--text); display:block; border-radius:2px;}
+  @media (max-width:820px){ .navToggle{display:flex;} }
+  .mobileMenu{
+    position:fixed; inset:0; background:var(--bg); z-index:200;
+    display:flex; flex-direction:column; justify-content:center; gap:26px; padding:44px;
+    transform:translateY(-100%); transition:transform .4s ease;
+  }
+  .mobileMenu.open{transform:translateY(0);}
+  .mobileMenu a{font-family:'Fraunces',serif; font-size:1.9rem; color:var(--text); font-weight:600; text-decoration:none;}
+  .mobileMenu .closeBtn{position:absolute; top:26px; right:28px; background:none; border:none; color:var(--text); font-size:1.7rem; cursor:pointer; line-height:1;}
+  .mobileMenu .btn-primary{align-self:flex-start; margin-top:8px;}
+
+  /* ---------- partners ---------- */
+  .partners-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:48px;}
+  @media (max-width:820px){ .partners-grid{grid-template-columns:repeat(2,1fr);} }
+  .partner-node{background:var(--surface); padding:30px 26px;}
+  .partner-node .badge{
+    width:44px;height:44px;border-radius:9px; background:var(--bg-soft); border:1px solid var(--border-strong); color:var(--accent-strong);
+    display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace;
+    font-weight:700; font-size:0.78rem; margin-bottom:16px;
+  }
+  .partner-node .pname{font-weight:600; font-size:0.98rem; color:var(--text); margin-bottom:4px;}
+  .partner-node .ptype{font-size:0.78rem; color:var(--text-faint);}
+  .cities-label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-faint); font-family:'IBM Plex Mono',monospace; margin-bottom:18px;}
+  .cities-list{display:flex; flex-wrap:wrap; gap:10px;}
+  .city-chip{font-family:'IBM Plex Mono',monospace; font-size:0.78rem; color:var(--text-dim); border:1px solid var(--border-strong); background:var(--surface); padding:8px 14px; border-radius:100px;}
+
+  /* ---------- contact (full section) ---------- */
+  .contact-section{background:var(--bg-soft);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;}
+  @media (max-width:880px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-info{background:var(--surface); padding:44px 40px;}
+  .contact-row{display:flex; gap:16px; padding:18px 0; border-top:1px solid var(--border);}
+  .contact-row:first-of-type{border-top:none; padding-top:0;}
+  .contact-row svg{width:20px;height:20px; color:var(--accent-strong); flex-shrink:0; margin-top:2px;}
+  .contact-row .ck{font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-faint); font-family:'IBM Plex Mono',monospace; margin-bottom:5px;}
+  .contact-row .cv{font-size:0.98rem; font-weight:500; line-height:1.5; color:var(--text);}
+  .contact-row .cv a{text-decoration:none;}
+  .contact-row .cv a:hover{color:var(--accent-strong);}
+  .contact-map{min-height:180px; margin-top:24px; border-radius:10px; overflow:hidden; border:1px solid var(--border); filter:invert(90%) hue-rotate(180deg) brightness(0.95) contrast(0.9);}
+  .contact-map iframe{width:100%; height:180px; border:0; display:block;}
+
+  .contact-form-wrap{background:var(--surface-2); padding:44px 40px;}
+  .contact-form-wrap h3{font-size:1.2rem; font-weight:600; margin-bottom:20px; font-family:'Fraunces',serif;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
+  @media (max-width:520px){ .form-row{grid-template-columns:1fr;} }
+  .contact-form-wrap input, .contact-form-wrap select, .contact-form-wrap textarea{
+    width:100%; padding:12px 14px; border:1px solid var(--border-strong); background:var(--bg-soft);
+    color:var(--text); border-radius:7px; font-family:'IBM Plex Sans',sans-serif; font-size:0.9rem;
+  }
+  .contact-form-wrap input::placeholder, .contact-form-wrap textarea::placeholder{color:var(--text-faint);}
+  .contact-form-wrap select option{color:#111;}
+  .contact-form-wrap textarea{margin-bottom:12px; min-height:80px; resize:vertical;}
+  .contact-form-wrap button{width:100%; background:var(--accent); color:#141210; border:none; padding:13px; border-radius:8px; font-weight:600; font-size:0.92rem; cursor:pointer; transition:background .2s ease; font-family:'IBM Plex Sans',sans-serif;}
+  .contact-form-wrap button:hover{background:var(--accent-strong);}
+  .form-note{font-size:0.74rem; color:var(--text-faint); margin-top:10px; line-height:1.5;}
+
+  /* ---------- footer expanded ---------- */
+  .footer-top{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:44px; padding-bottom:40px; border-bottom:1px solid var(--border); margin-bottom:26px;}
+  @media (max-width:760px){ .footer-top{grid-template-columns:1fr; gap:32px;} }
+  .footer-col h5{font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text); font-weight:700; margin-bottom:14px; font-family:'IBM Plex Mono',monospace;}
+  .footer-col a{display:block; font-size:0.88rem; color:var(--text-faint); margin-bottom:10px; text-decoration:none;}
+  .footer-col a:hover{color:var(--accent-strong);}
+  .disclaimer{font-size:0.72rem; color:var(--text-faint); line-height:1.6; max-width:640px;}
+
+  /* ---------- floating call button ---------- */
+  .float-call{
+    position:fixed; bottom:24px; right:24px; z-index:90; background:var(--accent); color:#141210;
+    width:54px;height:54px;border-radius:50%; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5); transition:transform .25s ease; text-decoration:none;
+  }
+  .float-call:hover{transform:scale(1.06); background:var(--accent-strong);}
+  .float-call svg{width:22px;height:22px;}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="glow-field"></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <span class="brand-chip"></span>
+        <div class="brand-text"><span class="brand-name">P SQUARE</span><span class="brand-sub">FINANCIAL SERVICES</span></div>
+      </div>
+      <div class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#partners">Partners</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Check Eligibility</a>
+      <button class="navToggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobileMenu" id="mobileMenu">
+  <button class="closeBtn" id="closeMenu" aria-label="Close menu">&times;</button>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#partners">Partners</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn-primary">Check Eligibility</a>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>C G Road, Ahmedabad · Since 2010</div>
+      <h1>Know where you stand <em>before you apply.</em></h1>
+      <p class="lede">P Square arranges home, business, personal and mortgage loans across nationalised banks and NBFCs — with a straight read on your eligibility before any file goes to a bank.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Talk to a consultant →</a>
+        <a href="#services" class="btn-secondary">See loan types</a>
+      </div>
+    </div>
+
+    <div class="instrument reveal in">
+      <div class="instrument-head">
+        <h3>Eligibility Instrument</h3>
+        <div class="sys"><span class="led"></span>LIVE</div>
+      </div>
+
+      <div class="dial-holder">
+        <svg width="220" height="130" viewBox="0 0 220 130">
+          <path d="M14 116 A96 96 0 0 1 206 116" fill="none" stroke="#2A2723" stroke-width="12" stroke-linecap="round"/>
+          <path id="dialArc" d="M14 116 A96 96 0 0 1 206 116" fill="none" stroke="#C9812F" stroke-width="12" stroke-linecap="round" stroke-dasharray="302" stroke-dashoffset="302"/>
+          <g id="needle" style="transform-origin:110px 116px; transition:transform .5s cubic-bezier(.4,0,.2,1);">
+            <line x1="110" y1="116" x2="110" y2="34" stroke="#F3EFE6" stroke-width="2"/>
+            <circle cx="110" cy="116" r="6" fill="#F3EFE6"/>
+          </g>
+        </svg>
+        <div class="dial-readout">
+          <div class="score" id="scoreOut">—</div>
+          <div class="verdict" id="verdictOut">ADJUST TO BEGIN</div>
+        </div>
+      </div>
+
+      <div class="instrument-divider"></div>
+
+      <div class="field-row">
+        <label>Monthly income <b id="incLabel">₹60,000</b></label>
+        <input type="range" id="income" min="15000" max="500000" step="5000" value="60000">
+      </div>
+      <div class="field-row">
+        <label>Existing EMI outgo <b id="emiLabel">₹5,000</b></label>
+        <input type="range" id="existingEmi" min="0" max="200000" step="1000" value="5000">
+      </div>
+      <div class="field-row">
+        <label>Desired loan amount <b id="loanLabel">₹25,00,000</b></label>
+        <input type="range" id="loanAmt" min="100000" max="10000000" step="50000" value="2500000">
+      </div>
+
+      <button class="instrument-cta" id="instBtn">Get an exact reading from a consultant</button>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-band">
+  <div class="wrap" style="padding:0;">
+    <div class="ticker-track">
+      <span><b>Empanelled —</b> State Bank of India</span>
+      <span>Bank of Baroda</span>
+      <span>Union Bank of India</span>
+      <span>HDFC Ltd.</span>
+      <span>Bajaj Finserv</span>
+      <span>LIC Housing Finance</span>
+      <span><b>Empanelled —</b> State Bank of India</span>
+      <span>Bank of Baroda</span>
+      <span>Union Bank of India</span>
+      <span>HDFC Ltd.</span>
+      <span>Bajaj Finserv</span>
+      <span>LIC Housing Finance</span>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span>What we arrange</div>
+      <h2>Four loan types, one point of contact</h2>
+      <p>Every case is matched to the bank most likely to approve it — based on income profile, property, and purpose — before the file is even submitted.</p>
+    </div>
+
+    <div class="accordion reveal">
+      <div class="acc-item open">
+        <button class="acc-trigger"><span><span class="idx">01</span>Home Loan</span><span class="plus"></span></button>
+        <div class="acc-panel">
+          <div class="acc-panel-inner">
+            <p>Purchase, construction or renovation financing, structured against the property and your repayment capacity — at rates matched to your profile, not the first offer on the table.</p>
+            <span class="acc-tag">From 8.5% p.a.</span>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-trigger"><span><span class="idx">02</span>Mortgage Loan</span><span class="plus"></span></button>
+        <div class="acc-panel">
+          <div class="acc-panel-inner">
+            <p>Raise funds against property you already own — for expansion, working capital or any large expense — without disturbing your existing home loan.</p>
+            <span class="acc-tag">Up to 60% of value</span>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-trigger"><span><span class="idx">03</span>Business Loan</span><span class="plus"></span></button>
+        <div class="acc-panel">
+          <div class="acc-panel-inner">
+            <p>Cash flow, equipment, inventory or expansion capital — matched to lenders who understand your sector and won't stall the file on generic paperwork.</p>
+            <span class="acc-tag">Collateral &amp; unsecured</span>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-trigger"><span><span class="idx">04</span>Personal Loan</span><span class="plus"></span></button>
+        <div class="acc-panel">
+          <div class="acc-panel-inner">
+            <p>Collateral-free financing with minimal paperwork, disbursed fast for any genuine need — medical, education, or a life event that can't wait.</p>
+            <span class="acc-tag">24–72 hr disbursal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span>How it works</div>
+      <h2>From enquiry to disbursal in four steps</h2>
+      <p>The order matters — each step clears the way for the next, so nothing gets stuck at the bank's desk.</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-num">STEP 01</span>
+        <h3>Share your requirement</h3>
+        <p>Tell us the loan type, amount and purpose. We assess eligibility on the spot, over a call or in person.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-num">STEP 02</span>
+        <h3>Document check</h3>
+        <p>We prepare and verify the file against each lender's exact checklist, so it isn't returned for corrections.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-num">STEP 03</span>
+        <h3>Bank matching</h3>
+        <p>Your file goes to the bank or NBFC most likely to approve it at the best available rate — not just the nearest one.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-num">STEP 04</span>
+        <h3>Sanction &amp; disbursal</h3>
+        <p>We track the file through underwriting and stay on it until the amount is in your account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span>Lender network</div>
+      <h2>We work across nationalised banks and NBFCs</h2>
+      <p>As an authorised loan facilitator (DSA), we place your application with the institution best positioned to approve it — not just the one closest to you.</p>
+    </div>
+
+    <div class="partners-grid reveal">
+      <div class="partner-node">
+        <div class="badge">SBI</div>
+        <div class="pname">State Bank of India</div>
+        <div class="ptype">Nationalised Bank</div>
+      </div>
+      <div class="partner-node">
+        <div class="badge">BoB</div>
+        <div class="pname">Bank of Baroda</div>
+        <div class="ptype">Nationalised Bank</div>
+      </div>
+      <div class="partner-node">
+        <div class="badge">UBI</div>
+        <div class="pname">Union Bank of India</div>
+        <div class="ptype">Nationalised Bank</div>
+      </div>
+      <div class="partner-node">
+        <div class="badge">+12</div>
+        <div class="pname">Leading NBFCs</div>
+        <div class="ptype">Housing &amp; Business Finance</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="cities-label">Where we're active</div>
+      <div class="cities-list">
+        <span class="city-chip">Ahmedabad</span><span class="city-chip">Rajkot</span><span class="city-chip">Surat</span>
+        <span class="city-chip">Vadodara</span><span class="city-chip">Gandhinagar</span><span class="city-chip">Mumbai</span>
+        <span class="city-chip">Pune</span><span class="city-chip">Jaipur</span><span class="city-chip">+ more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="num">15<span>+</span></div><div class="lbl">Years in business</div></div>
+      <div class="stat"><div class="num">2,400<span>+</span></div><div class="lbl">Happy clients</div></div>
+      <div class="stat"><div class="num">12<span>+</span></div><div class="lbl">Bank &amp; NBFC partners</div></div>
+      <div class="stat"><div class="num">₹180<span>Cr+</span></div><div class="lbl">Loans arranged</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="member-card reveal">
+      <div class="mc-top">
+        <div class="brand"><span class="brand-chip"></span><span class="brand-name">P SQUARE</span></div>
+        <span class="mc-badge">Founder</span>
+      </div>
+      <div>
+        <div class="mc-name">Pankaj Savaliya</div>
+        <div class="mc-role">Founder &amp; Loan Consultant</div>
+      </div>
+      <div class="mc-bottom"><span>C G ROAD · AHMEDABAD</span><span>SINCE 2010</span></div>
+    </div>
+
+    <div class="about-copy reveal">
+      <h2>Why clients come back to P Square</h2>
+      <p>Founded by Pankaj Savaliya, P Square Financial Services has spent over a decade sitting on the client's side of the desk — reading the fine print, chasing the file, and pushing back when a bank stalls.</p>
+      <p>No branch-hopping. No guessing which lender to approach. One consultant manages the whole process, from the first call to the day the amount lands in your account.</p>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9812F" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Doorstep documentation — no need to visit multiple branches</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9812F" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Direct relationships with nationalised banks &amp; NBFCs</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9812F" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> Transparent process — you see every step of your file</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2 class="reveal">Ready to check what you qualify for?</h2>
+    <p class="reveal">Call, WhatsApp, or visit the C G Road office — bring your income proof and we'll tell you your eligibility the same day.</p>
+    <div class="hero-ctas reveal">
+      <a href="tel:07929608628" class="btn-primary">Call (079) 2960 8628 →</a>
+      <a href="mailto:psquarefs@gmail.com" class="btn-secondary">Email us</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span>Get in touch</div>
+      <h2>Let's talk about your loan</h2>
+      <p>Reach us directly, or share a few details below and we'll call you back — usually the same day.</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+          <div><div class="ck">Office</div><div class="cv">C G Road, Stadium Circle,<br>Ahmedabad – 380009, Gujarat</div></div>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h2.2c.5 0 .95.33 1.08.8l1 3.6a1.5 1.5 0 0 1-.4 1.5l-1.3 1.3a13 13 0 0 0 5.7 5.7l1.3-1.3a1.5 1.5 0 0 1 1.5-.4l3.6 1c.47.13.8.58.8 1.08v2.2a1.5 1.5 0 0 1-1.5 1.5C10.5 20.5 3.5 13.5 4 5.5Z"/></svg>
+          <div><div class="ck">Phone</div><div class="cv"><a href="tel:+917929608628">(079) 2960 8628</a></div></div>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 6.5 8 6.5 8-6.5"/></svg>
+          <div><div class="ck">Email</div><div class="cv"><a href="mailto:psquarefs@gmail.com">psquarefs@gmail.com</a></div></div>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg>
+          <div><div class="ck">Hours</div><div class="cv">Monday – Saturday, 10:00 AM – 7:00 PM</div></div>
+        </div>
+        <div class="contact-map">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=C.G.%20Road%20Ahmedabad&output=embed"></iframe>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <h3>Request a callback</h3>
+        <form id="leadForm">
+          <div class="form-row">
+            <input type="text" placeholder="Full name" id="fName" required>
+            <input type="tel" placeholder="Phone number" id="fPhone" required>
+          </div>
+          <div class="form-row">
+            <select id="fLoan" required>
+              <option value="" disabled selected>Loan type</option>
+              <option>Home Loan</option>
+              <option>Business Loan</option>
+              <option>Mortgage Loan</option>
+              <option>Personal Loan</option>
+            </select>
+            <input type="text" placeholder="Approx. amount needed" id="fAmount">
+          </div>
+          <textarea placeholder="Anything we should know before we call?" id="fMsg"></textarea>
+          <button type="submit">Send request</button>
+          <p class="form-note">This opens a pre-filled email to psquarefs@gmail.com — nothing is sent automatically.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="brand"><span class="brand-chip"></span><div class="brand-text"><span class="brand-name">P SQUARE</span><span class="brand-sub">FINANCIAL SERVICES</span></div></div>
+        <p style="color:var(--text-faint); font-size:0.85rem; margin-top:12px; max-width:32ch; line-height:1.55;">An Ahmedabad-based loan advisory connecting individuals and businesses with nationalised banks and NBFCs across home, business, mortgage and personal financing.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <a href="#services">Services</a>
+        <a href="#process">Our process</a>
+        <a href="#partners">Partners</a>
+        <a href="#about">About us</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="tel:+917929608628">(079) 2960 8628</a>
+        <a href="mailto:psquarefs@gmail.com">psquarefs@gmail.com</a>
+        <a href="#contact">C G Road, Ahmedabad</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 P Square Financial Services. All rights reserved.</span>
+      <span class="disclaimer">P Square Financial Services acts as a loan facilitator (DSA) and does not itself lend funds. All loans are sanctioned and disbursed solely at the discretion of the partner bank or NBFC, subject to their eligibility criteria and terms.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+917929608628" class="float-call" aria-label="Call P Square Financial Services">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h2.2c.5 0 .95.33 1.08.8l1 3.6a1.5 1.5 0 0 1-.4 1.5l-1.3 1.3a13 13 0 0 0 5.7 5.7l1.3-1.3a1.5 1.5 0 0 1 1.5-.4l3.6 1c.47.13.8.58.8 1.08v2.2a1.5 1.5 0 0 1-1.5 1.5C10.5 20.5 3.5 13.5 4 5.5Z"/></svg>
+</a>
+
+<script>
+  // eligibility instrument
+  const income = document.getElementById('income');
+  const existingEmi = document.getElementById('existingEmi');
+  const loanAmt = document.getElementById('loanAmt');
+  const incLabel = document.getElementById('incLabel');
+  const emiLabel = document.getElementById('emiLabel');
+  const loanLabel = document.getElementById('loanLabel');
+  const scoreOut = document.getElementById('scoreOut');
+  const verdictOut = document.getElementById('verdictOut');
+  const needle = document.getElementById('needle');
+  const dialArc = document.getElementById('dialArc');
+
+  function formatINR(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  function calc(){
+    const inc = parseFloat(income.value);
+    const emi = parseFloat(existingEmi.value);
+    const loan = parseFloat(loanAmt.value);
+
+    incLabel.textContent = formatINR(inc);
+    emiLabel.textContent = formatINR(emi);
+    loanLabel.textContent = formatINR(loan);
+
+    const affordableEMI = Math.max(inc*0.5 - emi, 0);
+    const impliedCapacity = affordableEMI * 150;
+    const ratio = impliedCapacity / loan;
+    const score = Math.max(0, Math.min(ratio*70, 100));
+
+    scoreOut.textContent = Math.round(score);
+    let verdict = 'NEEDS REVIEW';
+    if(score >= 75) verdict = 'STRONG FIT';
+    else if(score >= 45) verdict = 'MODERATE FIT';
+    verdictOut.textContent = verdict;
+
+    const angle = -90 + (score/100)*180;
+    needle.style.transform = `rotate(${angle}deg)`;
+
+    const dash = 302 - (score/100)*302;
+    dialArc.style.strokeDashoffset = dash;
+  }
+  [income,existingEmi,loanAmt].forEach(el => el.addEventListener('input', calc));
+  calc();
+
+  document.getElementById('instBtn').addEventListener('click', () => {
+    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  });
+
+  // accordion
+  document.querySelectorAll('.acc-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.acc-item');
+      const panel = item.querySelector('.acc-panel');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.acc-item.open').forEach(o => {
+        if(o !== item){ o.classList.remove('open'); o.querySelector('.acc-panel').style.maxHeight = null; }
+      });
+      if(isOpen){ item.classList.remove('open'); panel.style.maxHeight = null; }
+      else { item.classList.add('open'); panel.style.maxHeight = panel.scrollHeight + 'px'; }
+    });
+  });
+  // initialize first accordion item open
+  document.querySelectorAll('.acc-item.open').forEach(item=>{
+    const panel = item.querySelector('.acc-panel');
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // mobile menu
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+  navToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+  closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // lead form -> mailto
+  const leadForm = document.getElementById('leadForm');
+  if(leadForm){
+    leadForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('fName').value;
+      const phone = document.getElementById('fPhone').value;
+      const loanType = document.getElementById('fLoan').value;
+      const amount = document.getElementById('fAmount').value;
+      const msg = document.getElementById('fMsg').value;
+      const subject = encodeURIComponent('Loan enquiry — ' + loanType + ' — ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nLoan type: ' + loanType + '\nApprox. amount: ' + amount + '\n\nMessage:\n' + msg);
+      window.location.href = 'mailto:psquarefs@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  }
+</script>
+
+</body>
+</html>
